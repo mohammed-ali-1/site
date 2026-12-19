@@ -50,7 +50,7 @@ h1 {
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; grid-template-areas: "title title" "intro photo"; column-gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
 .hero h1 { grid-area: title; }
 .intro { grid-area: intro; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
-.intro .lede { margin: 0; max-width: 34rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.intro .lede { margin: 0; max-width: 32rem; text-align: justify; hyphens: none; -webkit-hyphens: none; }
 .portrait { grid-area: photo; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 15%; display: block; border-radius: 3px; }
 .links a { display: inline-block; padding: .35rem 0; }
 
