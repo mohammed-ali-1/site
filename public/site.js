@@ -4,6 +4,15 @@
 
   /* ---------- Light and dark mode ---------- */
   const btns = document.querySelectorAll('.theme button');
+  /* ---------- Keyboard style: grid or piano ---------- */
+  const kbtns = document.querySelectorAll('.mode button');
+  const showKeys = () => kbtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.keys === (root.dataset.keys || 'grid'))));
+  kbtns.forEach(b => b.addEventListener('click', () => {
+    root.dataset.keys = b.dataset.keys;
+    try { localStorage.setItem('keys', b.dataset.keys); } catch (e) {}
+    showKeys();
+  }));
+  showKeys();
   const show = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === root.dataset.theme)));
   btns.forEach(b => b.addEventListener('click', () => {
     root.dataset.theme = b.dataset.theme;
@@ -86,4 +95,43 @@
   // Same trigger as the reference: play on press, and while dragging with the button held. Hover only colors the key.
   keys.addEventListener('pointerdown', e => { if (e.target.classList.contains('key') && e.target.dataset.voice) play(e.target); });
   keys.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.buttons === 1 && e.target.dataset.voice) play(e.target); });
+
+  /* ---------- Classical piano ---------- */
+  const buildPiano = (name, first, octaves) => {
+    const p = document.createElement('div'); p.className = 'piano ' + name;
+    const whites = [0, 2, 4, 5, 7, 9, 11], blacks = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }; // black key -> white key it sits after
+    const nWhite = octaves * 7 + 1;
+    for (let o = 0; o <= octaves; o++) for (const s of whites) {
+      if (o === octaves && s > 0) break;
+      const w = document.createElement('div'); w.className = 'w'; w.dataset.midi = first + 12 * o + s; p.appendChild(w);
+    }
+    for (let o = 0; o < octaves; o++) for (const [s, wi] of Object.entries(blacks)) {
+      const b = document.createElement('div'); b.className = 'b'; b.dataset.midi = first + 12 * o + +s;
+      const left = (o * 7 + wi + 1) / nWhite * 100, width = 0.6 / nWhite * 100;
+      b.style.left = `calc(${left - width / 2}% )`; b.style.width = width + '%';
+      p.appendChild(b);
+    }
+    keys.appendChild(p);
+  };
+  buildPiano('wide', 48, 2);   // C3 to C5
+  buildPiano('narrow', 60, 1); // C4 to C5
+  // Piano-like tone: a few harmonics that fade out, quicker for the higher ones
+  const playPiano = midi => {
+    const a = audio(); if (!a) return;
+    const f = 440 * Math.pow(2, (midi - 69) / 12), now = a.currentTime;
+    const out = a.createGain(); out.gain.value = 0.18; out.connect(a.destination);
+    [[1, 1, 1.8], [2, .45, 1.2], [3, .2, .8], [4, .1, .5]].forEach(([h, amp, len]) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = f * h;
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(amp * 0.25, now + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + len);
+      o.connect(g).connect(out); o.start(now); o.stop(now + len + 0.05);
+    });
+  };
+  const pressKey = k => { k.classList.add('down'); playPiano(+k.dataset.midi); };
+  const release = () => keys.querySelectorAll('.piano .down').forEach(k => k.classList.remove('down'));
+  keys.addEventListener('pointerdown', e => { if (e.target.dataset.midi) pressKey(e.target); });
+  keys.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.buttons === 1 && e.target.dataset.midi) { release(); pressKey(e.target); } });
+  keys.addEventListener('pointerout', e => { if (e.target.dataset && e.target.dataset.midi) e.target.classList.remove('down'); });
+  addEventListener('pointerup', release);
 })();

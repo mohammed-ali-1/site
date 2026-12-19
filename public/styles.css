@@ -196,14 +196,26 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 .keys .key:hover { background-color: var(--cobalt); }
 .keys .key:active, .keys .key:active:hover { scale: .75; }
 @media (max-width: 1023px) { .keys .kgrid.wide { display: none; } .keys .kgrid.narrow { display: grid; } }
+/* Classical piano keyboard, drawn in the same blueprint style */
+.keys .piano { display: none; position: relative; height: 8.5rem; }
+.keys .piano .w { flex: 1; height: 100%; outline: 1px solid var(--cobalt); outline-offset: -.5px; transition: background-color .1s ease-in-out; }
+.keys .piano .b { position: absolute; top: 0; z-index: 1; height: 60%; background: var(--cobalt); outline: 1px solid var(--cobalt); outline-offset: -.5px; transition: background-color .1s ease-in-out; }
+.keys .piano .w:hover { background: color-mix(in srgb, var(--cobalt) 22%, transparent); }
+.keys .piano .b:hover { background: color-mix(in srgb, var(--cobalt) 70%, var(--paper)); }
+.keys .piano .down { background: var(--cobalt) !important; }
+.keys .piano .b.down { background: var(--ink) !important; }
+:root[data-keys="piano"] .keys .kgrid { display: none !important; }
+:root[data-keys="piano"] .keys .piano.wide { display: flex; }
+@media (max-width: 1023px) { :root[data-keys="piano"] .keys .piano.wide { display: none; } :root[data-keys="piano"] .keys .piano.narrow { display: flex; } }
 .footbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-size: .8125rem; color: var(--ink-soft); }
 .footbar .made { margin: 0; font-size: .8125rem; font-weight: 400; }
 .tools-row { display: flex; align-items: center; gap: .75rem; }
-.theme { position: relative; display: flex; gap: 2px; padding: 2px; border: 1px solid var(--ink); border-radius: 4px; }
-.theme::before { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 3px; background: var(--cobalt); transition: transform .3s ease-out; }
-:root[data-theme="dark"] .theme::before { transform: translateX(28px); }
-.theme button { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; transition: color .3s; }
-.theme button[aria-pressed="true"] { color: var(--paper); }
+/* Two-button switches (theme and keyboard style): a cobalt marker slides to the selected button */
+.seg { position: relative; display: flex; gap: 2px; padding: 2px; border: 1px solid var(--ink); border-radius: 4px; }
+.seg::before { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 3px; background: var(--cobalt); transition: transform .3s ease-out; }
+:root[data-theme="dark"] .theme::before, :root[data-keys="piano"] .mode::before { transform: translateX(28px); }
+.seg button { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; transition: color .3s; }
+.seg button[aria-pressed="true"] { color: var(--paper); }
 .llms { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); text-decoration: none; font-size: .8125rem; transition: background-color .2s, color .2s, border-color .2s; }
 .llms:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--paper); }
 @media (max-width: 720px) { .keys { margin-top: 2.5rem; } }

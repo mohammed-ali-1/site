@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Back End Engineer, JOIN – Mohammed Al-Ameen</title>
 <meta name="description" content="Back End Engineer at JOIN, Dec 2024 – now.">
-<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.keys=localStorage.getItem("keys")||"grid"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,11 @@
   <div class="footbar">
     <p class="made">Built by Mo in Berlin with <span role="img" aria-label="love">❤️</span></p>
     <div class="tools-row">
-      <div class="theme" role="group" aria-label="Color theme">
+      <div class="seg mode" role="group" aria-label="Keyboard style">
+        <button type="button" data-keys="grid" aria-label="Grid keyboard"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3.5" width="13" height="9"/><path d="M5.8 3.5v9M10.2 3.5v9M1.5 8h13M8 3.5v4.5M8 5.75h2.2"/></g></svg></button>
+        <button type="button" data-keys="piano" aria-label="Piano keyboard"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="2.5" width="13" height="11"/><path d="M5.8 8.5v5M10.2 8.5v5"/></g><g fill="currentColor"><rect x="4.4" y="2.5" width="2.8" height="6"/><rect x="8.8" y="2.5" width="2.8" height="6"/></g></svg></button>
+      </div>
+      <div class="seg theme" role="group" aria-label="Color theme">
         <button type="button" data-theme="light" aria-label="Light mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></g></svg></button>
         <button type="button" data-theme="dark" aria-label="Dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M10.5 1.5a6.5 6.5 0 1 0 4 11.6A5.5 5.5 0 0 1 10.5 1.5Z"/></svg></button>
       </div>
