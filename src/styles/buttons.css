@@ -1,0 +1,11 @@
+/* Buttons in the style of agenticcommerce.dev: solid blue, 40px high, 4px corners, arrow that slides out and back in on hover */
+.cta { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 1.5rem; border-radius: 4px; background: var(--btn); color: var(--btn-text); text-decoration: none; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color .5s cubic-bezier(.2, 1, .25, 1); }
+.cta:hover { background: var(--btn-hover); color: var(--btn-text); }
+.cta:focus-visible { outline-offset: 3px; }
+.cta .arw { position: relative; width: 9px; height: 12px; overflow: hidden; flex: none; }
+.cta .arw svg { position: absolute; left: 0; bottom: 1px; transition: transform .6s cubic-bezier(.2, 1, .25, 1); }
+.cta .arw svg:nth-child(2) { transform: translate(-100%, 100%); }
+.cta:hover .arw svg:nth-child(1) { transform: translate(100%, -100%); }
+.cta:hover .arw svg:nth-child(2) { transform: translate(0, 0); }
+@media (max-width: 480px) { .intro .lede { text-align: left; } .links { gap: .5rem; } .cta { padding: 0 .9rem; gap: .4rem; } }
+

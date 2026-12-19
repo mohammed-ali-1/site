@@ -1,0 +1,27 @@
+/* Blog list: same rows as the work list */
+.blog { padding: clamp(2.5rem, 8vh, 5rem) 0 3rem; }
+.blog .where { margin: 0 0 2rem; font-size: 1.15rem; color: var(--ink-soft); }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.posts li:first-child { border-top: 1px solid var(--rule); }
+.post-row { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.post-row .when { margin: .2rem 0 0; color: var(--ink-soft); font-size: .9375rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.post-row .title { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.post-row .where { display: block; margin: .15rem 0 0; font-size: 1rem; }
+.post-row:hover .title { text-decoration-thickness: 2px; }
+.empty { color: var(--ink-soft); }
+@media (max-width: 720px) { .post-row { grid-template-columns: 1fr; } .post-row .when { margin: 0 0 .2rem; } }
+
+/* Blog post text: comfortable line length and spacing for long reading */
+.prose { margin-bottom: 3rem; font-size: 1.125rem; line-height: 1.7; }
+.prose > * { max-width: var(--measure); }
+.prose h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; margin: 2.5rem 0 .75rem; }
+.prose h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.25rem; }
+.prose li { margin-bottom: .4rem; }
+.prose blockquote { margin: 0 0 1.25rem; padding-left: 1rem; border-left: 2px solid var(--cobalt); color: var(--ink-soft); }
+.prose code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.prose pre { overflow-x: auto; padding: 1rem; border-radius: 4px; font-size: .875rem; line-height: 1.5; }
+.prose pre code { padding: 0; background: none; }
+.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }

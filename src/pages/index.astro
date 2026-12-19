@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Rows from '../components/Rows.astro';
+import Cta from '../components/Cta.astro';
+import { site, contacts, skills, languages, academics } from '../data/site';
+import { getWork } from '../data/content';
+const work = await getWork();
+---
+<Base home skipTo="work" skipLabel="Skip to work">
+  <header class="hero" id="top">
+    <h1>{site.greeting}<span class="caret" aria-hidden="true"></span></h1>
+    <img class="portrait" src={site.portrait.src} alt={site.portrait.alt} width={site.portrait.width} height={site.portrait.height}>
+    <div class="intro">
+      <p class="lede">{site.intro}</p>
+      <nav class="links" aria-label="Contact">
+        {contacts.map((c) => <Cta href={c.href} label={c.label} />)}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <Section id="work" title="Work">
+      <ul class="positions">
+        {work.map((j) => (
+          <li><a class="pos" href={`/work/${j.id}`}>
+            <span class="when">{j.data.when}</span>
+            <span class="what"><span class="title">{j.data.role}, {j.data.company}</span><span class="where">{j.data.where}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="skills" title="What I use" class="tools">
+      <Rows rows={skills} />
+    </Section>
+
+    <Section id="academics" title="Academics" class="edu">
+      <ul class="degrees">
+        {academics.map((a) => (
+          <li>
+            <span class="when">{a.when}</span>
+            <span class="what">
+              {a.link ? <a class="title" href={a.link}>{a.title}</a> : <span class="title">{a.title}</span>}
+              {a.html ? <span class="where" set:html={a.html} />
+                : <span class="where">{a.placeUrl ? <a href={a.placeUrl}>{a.place}</a> : a.place}{a.placeSuffix}</span>}
+              {a.note && <span class="note">{a.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="languages" title="Languages" class="tools">
+      <Rows rows={languages} />
+    </Section>
+  </main>
+</Base>

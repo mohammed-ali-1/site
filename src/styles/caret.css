@@ -1,0 +1,7 @@
+/* Blinking caret after the heading; its color moves through the site's blues */
+.caret { display: inline-block; width: .09em; height: .8em; margin-left: .06em; vertical-align: -.02em; background: var(--btn); animation: blink 1.06s steps(1) infinite, caret-color 6s linear infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes caret-color { 0%, 100% { background: #0000e8; } 25% { background: #5677ff; } 50% { background: #85a9ff; } 75% { background: #2f46ff; } }
+:root[data-theme="dark"] .caret { animation-name: blink, caret-color-dark; }
+@keyframes caret-color-dark { 0%, 100% { background: #2f46ff; } 25% { background: #85a9ff; } 50% { background: #d5e5ff; } 75% { background: #5677ff; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: blink 1.06s steps(1) infinite; } }

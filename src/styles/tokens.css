@@ -1,0 +1,40 @@
+:root {
+  /* Colors from agenticcommerce.dev (light theme) */
+  --paper: #ffffff;
+  --ink: #171b1e;
+  --ink-soft: #6d7178;
+  --rule: #c7c9cc;
+  --cobalt: #0000e8;
+  --cobalt-pale: #d5e5ff;
+  --btn: #0000e8;
+  --btn-hover: #040ac4;
+  --btn-text: #ffffff;
+  --keys: #0000e8;
+  --seg: #0000e8;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --measure: 38rem;
+  --gutter: 11rem;
+  --glow1: rgba(0, 0, 232, .10);
+  --glow2: rgba(133, 169, 255, .22);
+  --glow3: rgba(23, 27, 30, .05);
+  color-scheme: light;
+}
+
+/* Dark theme, also from agenticcommerce.dev: black paper, white text, brighter blue buttons, white grid */
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --ink: #ffffff;
+  --ink-soft: #c7c9cc;
+  --rule: #232a2e;
+  --cobalt: #85a9ff;
+  --cobalt-pale: #2735b8;
+  --btn: #2f46ff;
+  --btn-hover: #283aff;
+  --btn-text: #ffffff;
+  --keys: #ffffff;
+  --seg: #232a2e;
+  --glow1: rgba(47, 70, 255, .22);
+  --glow2: rgba(86, 119, 255, .12);
+  --glow3: rgba(255, 255, 255, .04);
+  color-scheme: dark;
+}

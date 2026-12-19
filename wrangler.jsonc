@@ -1,7 +1,9 @@
 {
   "name": "mo-site",
   "compatibility_date": "2026-12-19",
-  "assets": { "directory": "./public" },
-  // Connects the site to your domain on deploy. The domain must be in your Cloudflare account first.
+  // `wrangler deploy` builds the site first, then uploads the dist folder
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Connects the site to the domain on deploy
   "routes": [{ "pattern": "mo.alameen.page", "custom_domain": true }]
 }

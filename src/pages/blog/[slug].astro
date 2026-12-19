@@ -1,0 +1,27 @@
+---
+// One page per blog post, from src/content/blog/*.md
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPosts, formatDate } from '../../data/content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={`${d.title} – ${site.name}`} description={d.description} current="blog">
+  <main id="content" class="detail post">
+    <p class="when-top"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>{d.updated && <> · updated {formatDate(d.updated)}</>}{d.draft && <> · draft</>}</p>
+    <h1 class="role">{d.title}</h1>
+    <p class="where">{d.description}</p>
+    <article class="prose"><Content /></article>
+    <nav class="pager" aria-label="Other posts">
+      {newer ? <div class="prev"><span class="dir">Newer</span><a class="btn-o" href={`/blog/${newer.id}`}>{newer.data.title}</a></div> : <div class="prev"><span class="dir">All posts</span><a class="btn-o" href="/blog">Blog</a></div>}
+      {older ? <div class="next"><span class="dir">Older</span><a class="btn-o" href={`/blog/${older.id}`}>{older.data.title}</a></div> : <span></span>}
+    </nav>
+  </main>
+</Base>

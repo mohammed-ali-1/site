@@ -1,6 +1,21 @@
-// Theme switch and the musical grid in the footer. No libraries.
+// Sticky header, theme switch, keyboard style switch and the musical keyboard in the footer. No libraries.
 (() => {
   const root = document.documentElement;
+
+  /* ---------- Sticky header ---------- */
+  const bar = document.getElementById('topbar');
+  if (bar) {
+    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // On the home page, underline the link of the section being read
+    const links = [...bar.querySelectorAll('.topnav a[href^="#"]')];
+    if (links.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+    }
+  }
 
   /* ---------- Light and dark mode ---------- */
   const btns = document.querySelectorAll('.theme button');

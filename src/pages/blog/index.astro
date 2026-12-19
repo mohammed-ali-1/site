@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate } from '../../data/content';
+import { site } from '../../data/site';
+const posts = await getPosts();
+---
+<Base title={`Blog – ${site.name}`} description="Essays and articles by Mo Al-Ameen on software engineering, AI systems and more." current="blog">
+  <main id="content" class="blog">
+    <h1 class="role">Blog</h1>
+    <p class="where">Essays and articles. <a href="/rss.xml">RSS feed</a></p>
+    {posts.length === 0 ? (
+      <p class="empty">The first essay is on its way.</p>
+    ) : (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li><a class="post-row" href={`/blog/${p.id}`}>
+            <time class="when" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            <span class="what"><span class="title">{p.data.title}</span><span class="where">{p.data.description}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    )}
+  </main>
+</Base>

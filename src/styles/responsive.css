@@ -1,0 +1,16 @@
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr 4.75rem; grid-template-areas: "title photo" "intro intro"; column-gap: 1.25rem; align-items: end; }
+  .portrait { width: 4.75rem; height: auto; min-height: 0; aspect-ratio: 1; object-position: 50% 8%; border-radius: 50%; margin-bottom: 1.75rem; }
+  .hero h1 { margin-bottom: 1.75rem; font-size: clamp(2.1rem, 9.5vw, 3.5rem); }
+  :root { --gutter: 0; }
+  .job, .pos, .degrees li, .tools dl > div { grid-template-columns: 1fr; }
+  .degrees .when { margin: 0 0 .2rem; }
+  .pos .when { margin: 0 0 .2rem; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next, .pager .prev { grid-column: 1; text-align: left; }
+  .pager > span:empty { display: none; }
+  .btn-o { height: auto; min-height: 2.5rem; padding: .55rem 1rem; }
+  .when { margin: 0 0 .2rem; }
+  .scale { --tag: 3.25rem; --val: 4.5rem; }
+}
+

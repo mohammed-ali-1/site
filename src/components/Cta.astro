@@ -1,0 +1,7 @@
+---
+// Solid blue button with the sliding arrow. size="sm" is the header version.
+import Arrow from './Arrow.astro';
+interface Props { href: string; label: string; size?: 'sm' }
+const { href, label, size } = Astro.props;
+---
+<a class:list={['cta', size === 'sm' && 'cta-sm']} href={href}>{label}<Arrow /></a>

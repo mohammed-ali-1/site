@@ -1,0 +1,8 @@
+---
+// Label on the left, value on the right, thin lines between rows ("What I use", "Languages")
+interface Props { rows: [string, string][] }
+const { rows } = Astro.props;
+---
+<dl>
+  {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+</dl>

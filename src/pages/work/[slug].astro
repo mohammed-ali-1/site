@@ -1,0 +1,34 @@
+---
+// One page per work position, from src/content/work/*.md
+import Base from '../../layouts/Base.astro';
+import LatencyChart from '../../components/LatencyChart.astro';
+import { render } from 'astro:content';
+import { getWork } from '../../data/content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((job, i) => ({
+    params: { slug: job.id },
+    props: { job, newer: work[i - 1], earlier: work[i + 1] },
+  }));
+}
+const { job, newer, earlier } = Astro.props;
+const { Content } = await render(job);
+const d = job.data;
+---
+<Base title={`${d.role}, ${d.company} – ${site.name}`} description={`${d.role} at ${d.company}, ${d.when}.`} current="work">
+  <main id="content" class="detail">
+    <p class="when-top">{d.when}</p>
+    <h1 class="role">{d.role}, {d.company}</h1>
+    <p class="where">{d.where}</p>
+    {d.url && <p class="site"><a href={d.url}>{d.urlLabel ?? d.url}</a></p>}
+    {d.chart === 'latency' && <LatencyChart />}
+    <div class="points"><Content /></div>
+    <p class="stack"><span>Stack</span> {d.stack}</p>
+    <nav class="pager" aria-label="Other positions">
+      {newer ? <div class="prev"><span class="dir">Newer</span><a class="btn-o" href={`/work/${newer.id}`}>{newer.data.role}, {newer.data.company}</a></div> : <span></span>}
+      {earlier ? <div class="next"><span class="dir">Earlier</span><a class="btn-o" href={`/work/${earlier.id}`}>{earlier.data.role}, {earlier.data.company}</a></div> : <span></span>}
+    </nav>
+  </main>
+</Base>
