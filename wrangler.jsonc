@@ -1,0 +1,7 @@
+{
+  "name": "mo-site",
+  "compatibility_date": "2026-12-19",
+  "assets": { "directory": "./public" },
+  // Connects the site to your domain on deploy. The domain must be in your Cloudflare account first.
+  "routes": [{ "pattern": "mo.alameen.page", "custom_domain": true }]
+}

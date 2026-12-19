@@ -1,0 +1,147 @@
+:root {
+  --paper: #e8ecf0;
+  --ink: #15233a;
+  --ink-soft: #4a586c;
+  --rule: #c3ccd6;
+  --cobalt: #2340c8;
+  --cobalt-pale: #b9c4ef;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --measure: 38rem;
+  --gutter: 11rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+}
+
+a { color: var(--cobalt); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem .75rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.hero, main, footer { max-width: calc(var(--gutter) + var(--measure)); margin-left: auto; margin-right: auto; }
+
+/* Hero: the name is the design */
+.hero { padding: clamp(4rem, 12vh, 8rem) 0 3.5rem; }
+h1 {
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.75rem;
+}
+.lede { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; max-width: 32rem; margin: 0 0 1.75rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 500; }
+
+/* Hero: heading across the top; below it the intro and the photo share one block.
+   The photo stretches to the exact height of the intro, so their top and bottom edges align. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; grid-template-areas: "title title" "intro photo"; column-gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
+.hero h1 { grid-area: title; }
+.intro { grid-area: intro; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+.intro .lede { margin: 0; max-width: 34rem; text-wrap: pretty; }
+.portrait { grid-area: photo; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 15%; display: block; border-radius: 3px; }
+.links a { display: inline-block; padding: .35rem 0; }
+
+/* Sections */
+section { border-top: 1px solid var(--ink); padding: 1.25rem 0 3rem; }
+h2 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 2rem; }
+h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
+
+/* Timeline: dates in the gutter, because work is a sequence */
+.job { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); margin-bottom: 2.75rem; }
+.job:last-child { margin-bottom: 0; }
+.when { margin: .2rem 0 0; color: var(--ink-soft); font-size: .9375rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.where { margin: .15rem 0 1rem; color: var(--ink-soft); }
+ul { margin: 0; padding-left: 1.1rem; }
+li { margin-bottom: .45rem; padding-left: .2rem; }
+li::marker { color: var(--ink-soft); }
+
+/* The one bold thing: latency drawn to scale (axis 0–3 s) */
+.latency { margin: 0 0 1.5rem; padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.latency figcaption { font-weight: 500; margin-bottom: .9rem; }
+.scale { --tag: 3.75rem; --val: 4.75rem; }
+.row { display: grid; grid-template-columns: var(--tag) 1fr var(--val); align-items: center; gap: .75rem; margin-bottom: .55rem; }
+.tag { font-size: .9375rem; color: var(--ink-soft); }
+.val { font-size: .9375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 1.375rem; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 3)); background-size: 100% 100%; border-left: 1px solid var(--ink-soft); }
+.bar { position: absolute; top: 0; bottom: 0; }
+/* 1–3 s: a range, solid at both ends */
+.bar.before { left: 33.333%; width: 66.667%; background: var(--cobalt-pale); border-left: 3px solid var(--ink-soft); border-right: 3px solid var(--ink-soft); }
+/* under 200 ms: 200/3000 of the axis */
+.bar.after { left: 0; width: 6.667%; background: var(--cobalt); }
+.axis { display: grid; grid-template-columns: repeat(3, 1fr) 0; margin: .15rem calc(var(--val) + .75rem) 0 calc(var(--tag) + .75rem); font-size: .8125rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.axis span:last-child { transform: translateX(-100%); white-space: nowrap; }
+.facts { margin: .9rem 0 0; color: var(--ink-soft); }
+
+/* Tools */
+.tools dl { margin: 0; max-width: calc(var(--gutter) + var(--measure)); }
+.tools dl > div { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.tools dl > div:last-child { border-bottom: 0; }
+dt { color: var(--ink-soft); }
+dd { margin: 0; }
+
+.more p { margin: 0 0 .6rem; max-width: var(--measure); margin-left: var(--gutter); }
+.more .langs-h { margin-top: 1.4rem; margin-bottom: .3rem; font-weight: 700; }
+.langs { list-style: none; padding: 0; margin: 0 0 0 var(--gutter); max-width: var(--measure); }
+.langs li { display: grid; grid-template-columns: 6rem 1fr; padding: .3rem 0; margin: 0; }
+.langs span { color: var(--ink-soft); }
+
+footer { border-top: 1px solid var(--ink); padding: 1.5rem 0 4rem; }
+footer p { margin: 0; font-size: 1.2rem; font-weight: 500; }
+
+/* Work list on the home page: one row per position, the whole row is the link */
+.positions { list-style: none; padding: 0; margin: 0; }
+.positions li { margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.positions li:first-child { border-top: 1px solid var(--rule); }
+.pos { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.pos .when { margin: .2rem 0 0; }
+.pos .title { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pos .where { display: block; margin: .15rem 0 0; }
+.pos:hover .title { text-decoration-thickness: 2px; }
+.pos:focus-visible { outline-offset: 0; }
+
+/* Detail pages */
+.crumb { max-width: calc(var(--gutter) + var(--measure)); margin: 0 auto; padding: 2rem 0 0; font-weight: 500; }
+.detail { padding: clamp(2.5rem, 8vh, 5rem) 0 3rem; }
+.detail > * { max-width: var(--measure); }
+.when-top { margin: 0 0 .5rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin: 0 0 .75rem; max-width: 20ch; }
+.detail .where { margin: 0 0 2rem; font-size: 1.15rem; }
+.points { margin-bottom: 2rem; }
+.stack { color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 1rem; margin: 0 0 3rem; }
+.stack span { font-weight: 700; color: var(--ink); margin-right: .35rem; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid var(--ink); padding-top: 1.25rem; max-width: none; }
+.pager a { font-weight: 500; text-decoration: none; }
+.pager .dir { display: block; color: var(--ink-soft); font-weight: 400; font-size: .9375rem; margin-bottom: .15rem; }
+.pager .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pager a:hover .t { text-decoration-thickness: 2px; }
+.pager .next { text-align: right; grid-column: 2; }
+.pager .prev { grid-column: 1; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr 4.75rem; grid-template-areas: "title photo" "intro intro"; column-gap: 1.25rem; align-items: end; }
+  .portrait { width: 4.75rem; height: auto; min-height: 0; aspect-ratio: 1; object-position: 50% 8%; border-radius: 50%; margin-bottom: 1.75rem; }
+  .hero h1 { margin-bottom: 1.75rem; font-size: clamp(2.1rem, 9.5vw, 3.5rem); }
+  :root { --gutter: 0; }
+  .job, .pos, .tools dl > div { grid-template-columns: 1fr; }
+  .pos .when { margin: 0 0 .2rem; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next, .pager .prev { grid-column: 1; text-align: left; }
+  .pager > span:empty { display: none; }
+  .when { margin: 0 0 .2rem; }
+  .more p { margin-left: 0; }
+  .langs { margin-left: 0; }
+  .scale { --tag: 3.25rem; --val: 4.5rem; }
+}
