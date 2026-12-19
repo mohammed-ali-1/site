@@ -11,7 +11,7 @@
   --btn-text: #ffffff;
   --keys: #0000e8;
   --seg: #0000e8;
-  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --sans: var(--font-sans);
   --measure: 38rem;
   --gutter: 11rem;
   --glow1: rgba(0, 0, 232, .10);

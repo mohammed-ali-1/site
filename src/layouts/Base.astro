@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 // Every page uses this layout: <head>, background, sticky header, footer and scripts.
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -33,9 +34,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Mo Al-Ameen: blog">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<Font cssVariable="--font-sans" preload={[{ style: 'normal' }]} />
 <slot name="head" />
 </head>
 <body>

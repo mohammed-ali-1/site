@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/mo.jpg';
 import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
@@ -10,7 +12,17 @@ const work = await getWork();
 <Base home skipTo="work" skipLabel="Skip to work">
   <header class="hero" id="top">
     <h1>{site.greeting}<span class="caret" aria-hidden="true"></span></h1>
-    <img class="portrait" src={site.portrait.src} alt={site.portrait.alt} width={site.portrait.width} height={site.portrait.height}>
+    <Picture
+      src={portrait}
+      alt={site.portrait.alt}
+      class="portrait"
+      pictureAttributes={{ class: 'portrait-box' }}
+      formats={['avif', 'webp']}
+      widths={[160, 240, 432, 640]}
+      sizes="(max-width: 720px) 76px, 11rem"
+      loading="eager"
+      fetchpriority="high"
+    />
     <div class="intro">
       <p class="lede">{site.intro}</p>
       <nav class="links" aria-label="Contact">
