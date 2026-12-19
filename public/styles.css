@@ -210,7 +210,7 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 :root[data-theme="dark"] .theme::before { transform: translateX(28px); }
 .theme button { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; transition: color .3s; }
 .theme button[aria-pressed="true"] { color: var(--paper); }
-.llms { display: inline-flex; align-items: center; gap: .4rem; height: 32px; padding: 0 .65rem; border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); text-decoration: none; font-size: .8125rem; transition: background-color .2s, color .2s, border-color .2s; }
+.llms { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); text-decoration: none; font-size: .8125rem; transition: background-color .2s, color .2s, border-color .2s; }
 .llms:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--paper); }
 @media (max-width: 720px) { .keys { margin-top: 2.5rem; } }
 
