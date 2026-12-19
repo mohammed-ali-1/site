@@ -6,6 +6,8 @@
   // With "Reduce motion" on: keep the background, at a quarter of the speed, with no pointer or click effects
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-force-motion');
   const speed = calm ? 0.25 : 1;
+  // Pointer effects only with a real mouse or trackpad, never on touch screens
+  const mouse = !calm && matchMedia('(hover: hover) and (pointer: fine)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let W = 0, H = 0, nodes = [], grad, t = 0, last = 0, raf = 0;
   const P = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, on: 0 }, pulses = [];
@@ -77,9 +79,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document
     raf = requestAnimationFrame(frame);
   }
   size(); addEventListener('resize', size);
-  if (!calm) addEventListener('pointermove', e => { P.tx = e.clientX; P.ty = e.clientY; if (P.x < -1e3) { P.x = P.tx; P.y = P.ty; } P.on = 1; }, { passive: true });
+  if (mouse) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; P.tx = e.clientX; P.ty = e.clientY; if (P.x < -1e3) { P.x = P.tx; P.y = P.ty; } P.on = 1; }, { passive: true });
   document.addEventListener('pointerleave', () => { P.on = 0; });
-  if (!calm) addEventListener('pointerdown', e => { pulses.push({ x: e.clientX, y: e.clientY, r: 0, a: .7 }); }, { passive: true });
+  if (mouse) addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; pulses.push({ x: e.clientX, y: e.clientY, r: 0, a: .7 }); }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
   raf = requestAnimationFrame(frame);
 })();
