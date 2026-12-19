@@ -33,57 +33,57 @@
     g.style.gridTemplateColumns = `repeat(${L.cols}, 1fr)`;
     g.style.gridTemplateRows = `repeat(${L.rows}, auto)`;
     for (const [c, r, n] of L.cells) {
-      const box = document.createElement('div');
-      box.className = n === 1 ? 'key' : 'sub';
+      const col = c - 1, row = r - 1, box = document.createElement('div');
       box.style.gridArea = `${r} / ${c}`;
-      if (n > 1) box.style.gridTemplateColumns = box.style.gridTemplateRows = `repeat(${n}, 1fr)`;
-      const list = n === 1 ? [box] : Array.from({ length: n * n }, () => box.appendChild(document.createElement('div')));
-      list.forEach((k, i) => {
-        k.className = 'key';
-        // pitch: left to right goes up; higher rows are higher in pitch
-        k.dataset.x = ((c - 1 + ((i % n) + .5) / n) / L.cols).toFixed(3);
-        k.dataset.y = ((L.rows - r + 1 - (Math.floor(i / n) + .5) / n) / L.rows).toFixed(3);
-      });
+      if (n === 1) {
+        // large key: long tone; pitch step = column - 5 x row + 1 (same as the reference)
+        box.className = 'key'; box.dataset.voice = 'large'; box.dataset.step = col - 5 * row + 1;
+      } else {
+        box.className = 'sub';
+        box.style.gridTemplateColumns = box.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+        for (let i = 0; i < n * n; i++) {
+          const k = box.appendChild(document.createElement('div'));
+          k.className = 'key';
+          if (n === 4) { k.dataset.voice = 'small'; k.dataset.step = i + col - 5 * row; }      // short pluck
+          else { k.dataset.voice = 'medium'; k.dataset.step = -i + col + row + 5; }           // soft pad
+        }
+      }
       g.appendChild(box);
     }
     keys.appendChild(g);
   };
   build('wide'); build('narrow');
 
-  // Pentatonic scale, so any path across the keys sounds good
-  const scale = [0, 2, 4, 7, 9];
-  let ctx = null, last = 0;
+  // Minor pentatonic from C, the same scale and step rule as the reference
+  const ratio = p => { const s = [0, 3, 5, 7, 10], o = Math.floor((p - 1) / 5); let k = (p - 1) % 5; if (k < 0) k += 5; return Math.pow(2, (s[k] + 12 * o) / 12); };
+  // Synthesized voices with the same base pitches as the reference sounds (C3, C2, C3)
+  const voices = {
+    small:  { base: 130.81, wave: 'triangle', attack: 0.005, length: 0.5, gain: 0.09, cut: 3200 },
+    medium: { base: 65.41,  wave: 'sawtooth', attack: 0.45,  length: 2.5, gain: 0.05, cut: 1400, detune: 8 },
+    large:  { base: 130.81, wave: 'sawtooth', attack: 0.01,  length: 2.1, gain: 0.06, cut: 2000 },
+  };
+  let ctx = null;
   const audio = () => {
     if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   };
   const play = key => {
-    const a = audio(); if (!a || a.state !== 'running') return;
-    const now = a.currentTime; if (now - last < 0.03) return; last = now;
-    const step = Math.floor(+key.dataset.x * 12) + (+key.dataset.y > .5 ? 5 : 0);
-    const semis = scale[step % 5] + 12 * Math.floor(step / 5);
-    const o = a.createOscillator(), g = a.createGain();
-    o.type = 'triangle'; o.frequency.value = 196 * Math.pow(2, semis / 12);
-    g.gain.setValueAtTime(0, now);
-    g.gain.linearRampToValueAtTime(0.05, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-    o.connect(g).connect(a.destination); o.start(now); o.stop(now + 0.62);
+    const a = audio(); if (!a) return;
+    const v = voices[key.dataset.voice], f = v.base * ratio(+key.dataset.step), now = a.currentTime;
+    const out = a.createGain(), lp = a.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = v.cut;
+    out.gain.setValueAtTime(0, now);
+    out.gain.linearRampToValueAtTime(v.gain, now + v.attack);
+    out.gain.exponentialRampToValueAtTime(0.0001, now + v.length);
+    lp.connect(out).connect(a.destination);
+    for (const d of v.detune ? [-v.detune, v.detune] : [0]) {
+      const o = a.createOscillator();
+      o.type = v.wave; o.frequency.value = f; o.detune.value = d;
+      o.connect(lp); o.start(now); o.stop(now + v.length + 0.05);
+    }
   };
-  // Browsers allow sound only after a click or tap on the page
-  addEventListener('pointerdown', audio, { once: true, passive: true });
-  addEventListener('keydown', audio, { once: true });
-  let prev = null;
-  const hit = k => { if (k && k !== prev && k.classList.contains('key') && !k.classList.contains('sub')) { prev = k; play(k); } };
-  keys.addEventListener('pointerover', e => hit(e.target));
-  keys.addEventListener('pointerdown', e => { prev = null; hit(e.target); });
-  keys.addEventListener('pointerleave', () => { prev = null; });
-  // touch: play keys while the finger slides over them, and show which key is under it
-  keys.addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') return;
-    const k = document.elementFromPoint(e.clientX, e.clientY);
-    keys.querySelectorAll('.key.touch').forEach(x => x.classList.remove('touch'));
-    if (k && k.classList.contains('key')) { k.classList.add('touch'); hit(k); }
-  });
-  addEventListener('pointerup', () => keys.querySelectorAll('.key.touch').forEach(x => x.classList.remove('touch')));
+  // Same trigger as the reference: play on press, and while dragging with the button held. Hover only colors the key.
+  keys.addEventListener('pointerdown', e => { if (e.target.classList.contains('key') && e.target.dataset.voice) play(e.target); });
+  keys.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.buttons === 1 && e.target.dataset.voice) play(e.target); });
 })();

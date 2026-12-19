@@ -199,8 +199,7 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 .keys .sub { display: grid; }
 /* Same as the reference: every key has a 1px outline, fills on hover, and shrinks while pressed */
 .keys .key { aspect-ratio: 1; outline: 1px solid var(--cobalt); outline-offset: -.5px; transition: background-color .1s ease-in-out, scale .1s ease-in-out; }
-.keys .sub.key { outline: none; }
-.keys .key:hover, .keys .key.touch { background-color: var(--cobalt); }
+.keys .key:hover { background-color: var(--cobalt); }
 .keys .key:active, .keys .key:active:hover { scale: .75; }
 @media (max-width: 1023px) { .keys .kgrid.wide { display: none; } .keys .kgrid.narrow { display: grid; } }
 .footbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-size: .8125rem; color: var(--ink-soft); }
