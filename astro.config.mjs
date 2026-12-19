@@ -12,6 +12,8 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   trailingSlash: 'never',
+  // Inline small scripts (site.js is ~5 KB) so the page needs no extra request to run
+  vite: { build: { assetsInlineLimit: 8192 } },
   // Self-hosted font with a size-matched fallback (no layout shift, no third-party request)
   fonts: [
     {

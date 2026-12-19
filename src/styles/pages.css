@@ -59,7 +59,7 @@ li::marker { color: var(--ink-soft); }
 .degrees .where { display: block; margin: .15rem 0 0; color: var(--ink-soft); }
 .degrees a.title { color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .degrees a.title:hover { text-decoration-thickness: 2px; }
-.degrees .note { display: block; margin: .15rem 0 0; color: var(--ink-soft); font-style: italic; }
+.degrees .note { display: block; margin: .15rem 0 0; color: var(--ink-soft); }
 
 /* Tools */
 .tools dl { margin: 0; max-width: calc(var(--gutter) + var(--measure)); }
