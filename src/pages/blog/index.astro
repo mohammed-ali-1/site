@@ -4,7 +4,7 @@ import { getPosts, formatDate } from '../../data/content';
 import { site } from '../../data/site';
 const posts = await getPosts();
 ---
-<Base title={`Blog – ${site.name}`} description="Essays and articles by Mo Al-Ameen on software engineering, AI systems and more." current="blog">
+<Base title={`Blog – ${site.name}`} description="Essays and articles by Mo Al-Ameen on software engineering, AI systems and more." current="blog" markdown="/blog.md">
   <main id="content" class="blog">
     <h1 class="role">Blog</h1>
     <p class="where">Essays and articles. <a href="/rss.xml">RSS feed</a></p>

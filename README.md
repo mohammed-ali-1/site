@@ -43,6 +43,14 @@ The post also goes into `/rss.xml` and `/llms.txt`.
 
 Add a file in `src/content/work/`. `order` sets its place on the home page (1 is first).
 
+## For AI agents
+
+- `/llms.txt`: a short summary of the site.
+- Every page has a Markdown twin at the same path with `.md`: `/index.md`, `/work/join.md`,
+  `/blog.md`, `/blog/<slug>.md`. Built in `src/data/markdown.ts`.
+- Every page has schema.org JSON-LD (Person, WebSite, plus ProfilePage, WebPage or BlogPosting).
+  Built in `src/data/schema.ts`.
+
 ## Add dynamic features later
 
 The site is fully static now. To add server code (a form, an API, AI features),

@@ -10,11 +10,12 @@ export async function GET() {
   const posts = await getPosts();
   const L = [];
   L.push(`# ${site.name} (${site.shortName})`, '', `> ${site.intro.replace('\u00a0', ' ')}`, '');
+  L.push('Every page has a Markdown version at the same path with ".md" (home: ' + `${site.url}/index.md).`, '');
   L.push(`Contact: ${site.email}. Languages: ${languages.map(([k, v]) => `${k} (${v})`).join(', ')}.`, '');
   L.push('## Work', '');
   for (const j of work) {
     const d = j.data;
-    L.push(`- [${d.role}, ${d.company} (${d.when})](${site.url}/work/${j.id}): ${d.where}. ${bullets(j.body).join(' ')} Stack: ${d.stack}.`);
+    L.push(`- [${d.role}, ${d.company} (${d.when})](${site.url}/work/${j.id}.md): ${d.where}. ${bullets(j.body).join(' ')} Stack: ${d.stack}.`);
   }
   L.push('', '## Skills', '', ...skills.map(([k, v]) => `- ${k}: ${v}`), '');
   L.push('## Academics', '');
@@ -23,7 +24,7 @@ export async function GET() {
     L.push(`- ${a.link ? `[${a.title}](${a.link})` : a.title}: ${where} (${a.when}${a.note ? `, ${a.note.toLowerCase()}` : ''})`);
   }
   if (posts.length) {
-    L.push('', '## Blog', '', ...posts.map((p) => `- [${p.data.title}](${site.url}/blog/${p.id}): ${p.data.description}`));
+    L.push('', '## Blog', '', ...posts.map((p) => `- [${p.data.title}](${site.url}/blog/${p.id}.md): ${p.data.description}`));
   }
   L.push('', '## Links', '', `- [Website](${site.url}/)`, ...contacts.slice(1).map((c) => `- [${c.label}](${c.href})`), '');
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

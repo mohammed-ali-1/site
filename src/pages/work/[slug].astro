@@ -5,6 +5,7 @@ import LatencyChart from '../../components/LatencyChart.astro';
 import { render } from 'astro:content';
 import { getWork } from '../../data/content';
 import { site } from '../../data/site';
+import { workPage } from '../../data/schema';
 
 export async function getStaticPaths() {
   const work = await getWork();
@@ -17,7 +18,7 @@ const { job, newer, earlier } = Astro.props;
 const { Content } = await render(job);
 const d = job.data;
 ---
-<Base title={`${d.role}, ${d.company} – ${site.name}`} description={`${d.role} at ${d.company}, ${d.when}.`} current="work">
+<Base title={`${d.role}, ${d.company} – ${site.name}`} description={`${d.role} at ${d.company}, ${d.when}.`} current="work" markdown={`/work/${job.id}.md`} schema={[workPage(job)]}>
   <main id="content" class="detail">
     <p class="when-top">{d.when}</p>
     <h1 class="role">{d.role}, {d.company}</h1>

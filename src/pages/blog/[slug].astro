@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getPosts, formatDate } from '../../data/content';
 import { site } from '../../data/site';
+import { blogPosting } from '../../data/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -13,7 +14,7 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 ---
-<Base title={`${d.title} – ${site.name}`} description={d.description} current="blog">
+<Base title={`${d.title} – ${site.name}`} description={d.description} current="blog" markdown={`/blog/${post.id}.md`} schema={[blogPosting(post)]}>
   <main id="content" class="detail post">
     <p class="when-top"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>{d.updated && <> · updated {formatDate(d.updated)}</>}{d.draft && <> · draft</>}</p>
     <h1 class="role">{d.title}</h1>

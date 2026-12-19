@@ -7,9 +7,10 @@ import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
 import { site, contacts, skills, languages, academics } from '../data/site';
 import { getWork } from '../data/content';
+import { profilePage } from '../data/schema';
 const work = await getWork();
 ---
-<Base home skipTo="work" skipLabel="Skip to work">
+<Base home skipTo="work" skipLabel="Skip to work" markdown="/index.md" schema={[profilePage()]}>
   <header class="hero" id="top">
     <h1>{site.greeting}<span class="caret" aria-hidden="true"></span></h1>
     <Picture
