@@ -1,9 +1,9 @@
 # mo.alameen.page
 
-1. Buy alameen.page in Cloudflare.
-2. In this folder:
+My personal website, hosted on Cloudflare Workers.
 
-    npx wrangler login
+Each push to `main` deploys the site automatically (Cloudflare Workers Builds).
+
+To deploy by hand:
+
     npx wrangler deploy
-
-wrangler.jsonc connects the site to mo.alameen.page automatically.
