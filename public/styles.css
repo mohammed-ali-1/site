@@ -129,7 +129,8 @@ footer p { margin: 0; font-size: 1.2rem; font-weight: 500; }
 .detail > * { max-width: var(--measure); }
 .when-top { margin: 0 0 .5rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin: 0 0 .75rem; max-width: 20ch; }
-.detail .where { margin: 0 0 2rem; font-size: 1.15rem; }
+.detail .where { margin: 0 0 .35rem; font-size: 1.15rem; }
+.detail .site { margin: 0 0 2rem; font-weight: 500; }
 .points { margin-bottom: 2rem; }
 .stack { color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 1rem; margin: 0 0 3rem; }
 .stack span { font-weight: 700; color: var(--ink); margin-right: .35rem; }
