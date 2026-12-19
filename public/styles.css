@@ -64,7 +64,7 @@ h1 {
   margin: 0 0 1.75rem;
 }
 .lede { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; max-width: 32rem; margin: 0 0 1.75rem; }
-.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* Hero: heading across the top; below it the intro and the photo share one block.
    The photo stretches to the exact height of the intro, so their top and bottom edges align. */
@@ -73,7 +73,6 @@ h1 {
 .intro { grid-area: intro; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
 .intro .lede { margin: 0; max-width: 32rem; text-align: justify; hyphens: none; -webkit-hyphens: none; }
 .portrait { grid-area: photo; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 15%; display: block; border-radius: 3px; }
-.links a { display: inline-block; padding: .35rem 0; }
 
 /* Sections */
 section { border-top: 1px solid var(--ink); padding: 1.25rem 0 3rem; }
@@ -213,3 +212,16 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 .llms { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink-soft); text-decoration: none; padding: .35rem 0; }
 .llms:hover { color: var(--cobalt); }
 @media (max-width: 720px) { .keys { margin-top: 2.5rem; } }
+
+/* Buttons in the style of agenticcommerce.dev: solid blue, 40px high, 4px corners, arrow that slides out and back in on hover */
+.cta { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 1.5rem; border-radius: 4px; background: #0000e8; color: #fff; text-decoration: none; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color .5s cubic-bezier(.2, 1, .25, 1); }
+.cta:hover { background: #0000b8; color: #fff; }
+.cta:focus-visible { outline-offset: 3px; }
+:root[data-theme="dark"] .cta { background: #3d5bff; }
+:root[data-theme="dark"] .cta:hover { background: #5b76ff; }
+.cta .arw { position: relative; width: 9px; height: 12px; overflow: hidden; flex: none; }
+.cta .arw svg { position: absolute; left: 0; bottom: 1px; transition: transform .6s cubic-bezier(.2, 1, .25, 1); }
+.cta .arw svg:nth-child(2) { transform: translate(-100%, 100%); }
+.cta:hover .arw svg:nth-child(1) { transform: translate(100%, -100%); }
+.cta:hover .arw svg:nth-child(2) { transform: translate(0, 0); }
+@media (max-width: 480px) { .links { gap: .5rem; } .cta { padding: 0 .9rem; gap: .4rem; } }
