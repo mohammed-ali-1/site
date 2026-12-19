@@ -3,9 +3,9 @@
 (() => {
   const cv = document.querySelector('.bg .net'); if (!cv) return;
   const cx = cv.getContext('2d');
-  // With "Reduce motion" on: keep the background, at a quarter of the speed, with no pointer or click effects
+  // Slow by default; with "Reduce motion" on, slower still and with no pointer or click effects
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-force-motion');
-  const speed = calm ? 0.25 : 1;
+  const speed = calm ? 0.15 : 0.55;
   // Pointer effects only with a real mouse or trackpad, never on touch screens
   const mouse = !calm && matchMedia('(hover: hover) and (pointer: fine)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -39,7 +39,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document
         if (d < LIGHT) y += (P.y - y) * (1 - d / LIGHT) * .25 * P.on; // waves lean toward the pointer
         x === -10 ? cx.moveTo(x, y) : cx.lineTo(x, y);
       }
-      cx.strokeStyle = grad; cx.globalAlpha = .16 + i * .03; cx.stroke();
+      cx.strokeStyle = grad; cx.globalAlpha = .08 + i * .02; cx.stroke();
     }
   }
   function plexus() {
@@ -54,14 +54,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document
       const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
       if (d2 > LINK * LINK) continue;
       const k = 1 - Math.sqrt(d2) / LINK, l = Math.max(a.l, b.l);
-      cx.globalAlpha = k * (.18 + l * .6); cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+      cx.globalAlpha = k * (.09 + l * .5); cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
     }
     // links from lit nodes to the pointer
     if (P.on > .01) for (const n of nodes) if (n.l > .15) {
       cx.globalAlpha = n.l * .45 * P.on; cx.beginPath(); cx.moveTo(n.x, n.y); cx.lineTo(P.x, P.y); cx.stroke();
     }
     cx.fillStyle = grad;
-    for (const n of nodes) { cx.globalAlpha = .35 + n.l * .65; cx.beginPath(); cx.arc(n.x, n.y, 1.6 + n.l * 2.2, 0, 7); cx.fill(); }
+    for (const n of nodes) { cx.globalAlpha = .2 + n.l * .6; cx.beginPath(); cx.arc(n.x, n.y, 1.6 + n.l * 2.2, 0, 7); cx.fill(); }
   }
   function lightGlow() {
     if (P.on < .01) return;
