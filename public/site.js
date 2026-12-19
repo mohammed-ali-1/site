@@ -17,30 +17,40 @@
     if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; show(); }
   });
 
-  /* ---------- Musical grid ---------- */
-  const grid = document.querySelector('.keys'); if (!grid) return;
-  // 15 columns x 2 rows. 1 = one key, 2 = 2x2 keys, 4 = 4x4 keys, 0 = gap
-  const rows = [
-    [1, 1, 2, 1, 4, 1, 0, 1, 2, 1, 1, 4, 2, 0, 1],
-    [1, 2, 1, 1, 2, 4, 0, 1, 1, 4, 2, 1, 1, 0, 1],
-  ];
-  rows.forEach((row, r) => row.forEach((n, c) => {
-    const cell = document.createElement('div');
-    cell.style.gridArea = `${r + 1} / ${c + 1}`;
-    if (n === 0) { cell.className = 'gap'; grid.appendChild(cell); return; }
-    cell.className = 'block'; cell.style.setProperty('--n', n);
-    for (let i = 0; i < n * n; i++) {
-      const k = document.createElement('span');
-      k.className = 'key';
-      // pitch from position: left to right goes up, the top row is one octave higher
-      k.dataset.x = ((c + ((i % n) + .5) / n) / 15).toFixed(3);
-      k.dataset.r = r;
-      cell.appendChild(k);
+  /* ---------- Musical grid (same layout as agenticcommerce.dev) ---------- */
+  const keys = document.querySelector('.keys'); if (!keys) return;
+  // [column, row, keys per side]; columns and rows start at 1. 1 = one key, 2 = 2x2, 4 = 4x4
+  const layouts = {
+    wide: { cols: 15, rows: 2, cells: [
+      [1,1,2],[2,1,2],[3,1,4],[4,1,4],[7,1,1],[8,1,1],[9,1,1],[10,1,4],[11,1,2],[12,1,4],[13,1,1],[15,1,1],
+      [1,2,1],[2,2,1],[3,2,1],[4,2,1],[5,2,1],[8,2,1],[9,2,1],[10,2,2],[11,2,2],[12,2,4],[13,2,1],[15,2,1]] },
+    narrow: { cols: 6, rows: 3, cells: [
+      [1,1,1],[2,1,2],[3,1,4],[6,1,2],[1,2,1],[2,2,2],[5,2,1],[6,2,2],[1,3,1],[2,3,1],[5,3,4],[6,3,4]] },
+  };
+  const build = (name) => {
+    const L = layouts[name], g = document.createElement('div');
+    g.className = 'kgrid ' + name;
+    g.style.gridTemplateColumns = `repeat(${L.cols}, 1fr)`;
+    g.style.gridTemplateRows = `repeat(${L.rows}, auto)`;
+    for (const [c, r, n] of L.cells) {
+      const box = document.createElement('div');
+      box.className = n === 1 ? 'key' : 'sub';
+      box.style.gridArea = `${r} / ${c}`;
+      if (n > 1) box.style.gridTemplateColumns = box.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+      const list = n === 1 ? [box] : Array.from({ length: n * n }, () => box.appendChild(document.createElement('div')));
+      list.forEach((k, i) => {
+        k.className = 'key';
+        // pitch: left to right goes up; higher rows are higher in pitch
+        k.dataset.x = ((c - 1 + ((i % n) + .5) / n) / L.cols).toFixed(3);
+        k.dataset.y = ((L.rows - r + 1 - (Math.floor(i / n) + .5) / n) / L.rows).toFixed(3);
+      });
+      g.appendChild(box);
     }
-    grid.appendChild(cell);
-  }));
+    keys.appendChild(g);
+  };
+  build('wide'); build('narrow');
 
-  // Pentatonic scale, so any run of keys sounds good together
+  // Pentatonic scale, so any path across the keys sounds good
   const scale = [0, 2, 4, 7, 9];
   let ctx = null, last = 0;
   const audio = () => {
@@ -50,29 +60,30 @@
   };
   const play = key => {
     const a = audio(); if (!a || a.state !== 'running') return;
-    const now = a.currentTime; if (now - last < 0.035) return; last = now;
-    const step = Math.floor(+key.dataset.x * 15);
-    const semis = scale[step % 5] + 12 * Math.floor(step / 5) + (key.dataset.r === '0' ? 12 : 0);
-    const f = 196 * Math.pow(2, semis / 12);
+    const now = a.currentTime; if (now - last < 0.03) return; last = now;
+    const step = Math.floor(+key.dataset.x * 12) + (+key.dataset.y > .5 ? 5 : 0);
+    const semis = scale[step % 5] + 12 * Math.floor(step / 5);
     const o = a.createOscillator(), g = a.createGain();
-    o.type = 'triangle'; o.frequency.value = f;
+    o.type = 'triangle'; o.frequency.value = 196 * Math.pow(2, semis / 12);
     g.gain.setValueAtTime(0, now);
     g.gain.linearRampToValueAtTime(0.05, now + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
     o.connect(g).connect(a.destination); o.start(now); o.stop(now + 0.62);
   };
-  const light = key => { key.classList.remove('lit'); void key.offsetWidth; key.classList.add('lit'); play(key); };
-
   // Browsers allow sound only after a click or tap on the page
   addEventListener('pointerdown', audio, { once: true, passive: true });
   addEventListener('keydown', audio, { once: true });
-  grid.addEventListener('pointerover', e => { if (e.target.classList.contains('key')) light(e.target); });
-  grid.addEventListener('pointerdown', e => { if (e.target.classList.contains('key')) light(e.target); });
-  // touch: play keys while the finger slides over them
-  grid.addEventListener('pointermove', e => {
+  let prev = null;
+  const hit = k => { if (k && k !== prev && k.classList.contains('key') && !k.classList.contains('sub')) { prev = k; play(k); } };
+  keys.addEventListener('pointerover', e => hit(e.target));
+  keys.addEventListener('pointerdown', e => { prev = null; hit(e.target); });
+  keys.addEventListener('pointerleave', () => { prev = null; });
+  // touch: play keys while the finger slides over them, and show which key is under it
+  keys.addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') return;
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    if (el && el.classList.contains('key') && !el.classList.contains('lit')) light(el);
+    const k = document.elementFromPoint(e.clientX, e.clientY);
+    keys.querySelectorAll('.key.touch').forEach(x => x.classList.remove('touch'));
+    if (k && k.classList.contains('key')) { k.classList.add('touch'); hit(k); }
   });
-  grid.addEventListener('animationend', e => e.target.classList.remove('lit'));
+  addEventListener('pointerup', () => keys.querySelectorAll('.key.touch').forEach(x => x.classList.remove('touch')));
 })();

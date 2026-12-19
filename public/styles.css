@@ -193,12 +193,16 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 @media (prefers-reduced-motion: reduce) { html:not([data-force-motion]) .bg .b1 { animation-duration: 128s; } html:not([data-force-motion]) .bg .b2 { animation-duration: 152s; } html:not([data-force-motion]) .bg .b3 { animation-duration: 140s; } }
 
 /* Footer: musical grid, then a bar with credit, theme switch and llms.txt */
-.keys { display: grid; grid-template-columns: repeat(15, 1fr); margin: 3.5rem 0 0; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-.keys .block { display: grid; grid-template-columns: repeat(var(--n), 1fr); aspect-ratio: 1; margin: 0 -1px -1px 0; border: 1px solid var(--cobalt); }
-.keys .gap { aspect-ratio: 1; }
-.keys .key { display: block; border: .5px solid color-mix(in srgb, var(--cobalt) 55%, transparent); cursor: crosshair; }
-.keys .key.lit { animation: key 0.9s ease-out; }
-@keyframes key { 0% { background: var(--cobalt); } 100% { background: transparent; } }
+.keys { margin: 3.5rem 0 0; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.keys .kgrid { display: grid; }
+.keys .kgrid.narrow { display: none; }
+.keys .sub { display: grid; }
+/* Same as the reference: every key has a 1px outline, fills on hover, and shrinks while pressed */
+.keys .key { aspect-ratio: 1; outline: 1px solid var(--cobalt); outline-offset: -.5px; transition: background-color .1s ease-in-out, scale .1s ease-in-out; }
+.keys .sub.key { outline: none; }
+.keys .key:hover, .keys .key.touch { background-color: var(--cobalt); }
+.keys .key:active, .keys .key:active:hover { scale: .75; }
+@media (max-width: 1023px) { .keys .kgrid.wide { display: none; } .keys .kgrid.narrow { display: grid; } }
 .footbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-size: .8125rem; color: var(--ink-soft); }
 .footbar .made { margin: 0; font-size: .8125rem; font-weight: 400; }
 .tools-row { display: flex; align-items: center; gap: .75rem; }
@@ -209,4 +213,4 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 .theme button[aria-pressed="true"] { color: var(--paper); }
 .llms { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink-soft); text-decoration: none; padding: .35rem 0; }
 .llms:hover { color: var(--cobalt); }
-@media (max-width: 720px) { .keys { grid-template-columns: repeat(15, 1fr); margin-top: 2.5rem; } }
+@media (max-width: 720px) { .keys { margin-top: 2.5rem; } }
