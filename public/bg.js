@@ -3,7 +3,9 @@
 (() => {
   const cv = document.querySelector('.bg .net'); if (!cv) return;
   const cx = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-force-motion');
+  // With "Reduce motion" on: keep the background, at a quarter of the speed, with no pointer or click effects
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-force-motion');
+  const speed = calm ? 0.25 : 1;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let W = 0, H = 0, nodes = [], grad, t = 0, last = 0, raf = 0;
   const P = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, on: 0 }, pulses = [];
@@ -40,7 +42,7 @@
   }
   function plexus() {
     for (const n of nodes) {
-      n.x += n.vx; n.y += n.vy;
+      n.x += n.vx * speed; n.y += n.vy * speed;
       if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20;
       if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
       n.l = light(n.x, n.y);
@@ -66,18 +68,18 @@
     cx.globalAlpha = P.on; cx.fillStyle = g; cx.fillRect(P.x - LIGHT, P.y - LIGHT, LIGHT * 2, LIGHT * 2);
   }
   function frame(now) {
-    const dt = Math.min((now - last) / 1000 || 0, .05); last = now; t += dt;
+    const dt = Math.min((now - last) / 1000 || 0, .05) * speed; last = now; t += dt;
     P.x += (P.tx - P.x) * .15; P.y += (P.ty - P.y) * .15;
     for (const p of pulses) { p.r += dt * 420; p.a -= dt * .9; }
     while (pulses.length && pulses[0].a <= 0) pulses.shift();
     cx.globalAlpha = 1; cx.clearRect(0, 0, W, H);
     lightGlow(); waves(); plexus();
-    raf = still ? 0 : requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
-  size(); addEventListener('resize', () => { size(); if (still) frame(performance.now()); });
-  addEventListener('pointermove', e => { P.tx = e.clientX; P.ty = e.clientY; if (P.x < -1e3) { P.x = P.tx; P.y = P.ty; } P.on = 1; }, { passive: true });
+  size(); addEventListener('resize', size);
+  if (!calm) addEventListener('pointermove', e => { P.tx = e.clientX; P.ty = e.clientY; if (P.x < -1e3) { P.x = P.tx; P.y = P.ty; } P.on = 1; }, { passive: true });
   document.addEventListener('pointerleave', () => { P.on = 0; });
-  addEventListener('pointerdown', e => { if (!still) pulses.push({ x: e.clientX, y: e.clientY, r: 0, a: .7 }); }, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf && !still) { last = performance.now(); raf = requestAnimationFrame(frame); } });
-  if (still) frame(0); else raf = requestAnimationFrame(frame);
+  if (!calm) addEventListener('pointerdown', e => { pulses.push({ x: e.clientX, y: e.clientY, r: 0, a: .7 }); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+  raf = requestAnimationFrame(frame);
 })();

@@ -171,4 +171,5 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
 @keyframes drift2 { to { transform: translate(-50vw, -45vh) scale(.85); } }
 @keyframes drift3 { to { transform: translate(-45vw, -25vh) scale(1.3); } }
 .bg .net { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (prefers-reduced-motion: reduce) { html:not([data-force-motion]) .bg span { animation: none; } }
+/* With "Reduce motion" on, the glows drift 4 times slower */
+@media (prefers-reduced-motion: reduce) { html:not([data-force-motion]) .bg .b1 { animation-duration: 128s; } html:not([data-force-motion]) .bg .b2 { animation-duration: 152s; } html:not([data-force-motion]) .bg .b3 { animation-duration: 140s; } }
