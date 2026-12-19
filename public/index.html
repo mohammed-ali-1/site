@@ -16,9 +16,22 @@
 <body>
 <div class="bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 <a class="skip" href="#work">Skip to work</a>
+<div class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Mo<span class="ln"> Al-Ameen</span></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#skills">What I use</a><a href="#academics">Academics</a><a href="#languages">Languages</a>
+    </nav>
+    <div class="hbtns">
+      <a class="cta cta-sm" href="mailto:mohammed.alameen@protonmail.ch">Email me<span class="arw" aria-hidden="true"><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg></span></a>
+      <a class="cta cta-sm" href="https://www.linkedin.com/in/moalameen">LinkedIn<span class="arw" aria-hidden="true"><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg></span></a>
+      <a class="cta cta-sm" href="https://github.com/mohammed-ali-1">GitHub<span class="arw" aria-hidden="true"><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d="M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z" clip-rule="evenodd"/></svg></span></a>
+    </div>
+  </div>
+</div>
 
-<header class="hero">
-  <h1>Hey, I’m Mo!</h1>
+<header class="hero" id="top">
+  <h1>Hey, I’m Mo<span class="caret" aria-hidden="true"></span></h1>
   <img class="portrait" src="/mo.jpg" alt="Mo, smiling, in a green fleece jacket and a navy cap" width="640" height="800">
   <div class="intro">
   <p class="lede">I’m a software engineer based in Berlin with 5+&nbsp;years of experience. I design, build, and run production systems. Lately that means AI: agentic systems and LLM-powered products that are tested, observable, and reliable with real users.</p>
@@ -49,7 +62,7 @@
     </ul>
   </section>
 
-  <section aria-labelledby="tools-h" class="tools">
+  <section id="skills" aria-labelledby="tools-h" class="tools">
     <h2 id="tools-h">What I use</h2>
     <dl>
       <div><dt>Languages</dt><dd>TypeScript, Node.js, Go, Python</dd></div>
@@ -60,7 +73,7 @@
     </dl>
   </section>
 
-  <section aria-labelledby="edu-h" class="edu">
+  <section id="academics" aria-labelledby="edu-h" class="edu">
     <h2 id="edu-h">Academics</h2>
     <ul class="degrees">
       <li>
@@ -78,7 +91,7 @@
     </ul>
   </section>
 
-  <section aria-labelledby="more-h" class="tools">
+  <section id="languages" aria-labelledby="more-h" class="tools">
     <h2 id="more-h">Languages</h2>
     <dl>
       <div><dt>English</dt><dd>C2</dd></div>
@@ -110,5 +123,6 @@
   </div>
 </footer>
 <script src="/site.js" defer></script>
+<script>(()=>{const b=document.getElementById("topbar");const f=()=>b.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",f,{passive:true});f();const links=[...document.querySelectorAll(".topnav a")];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("main section[id]").forEach(x=>io.observe(x))})()</script>
 </body>
 </html>
