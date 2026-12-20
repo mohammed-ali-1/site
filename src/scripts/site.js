@@ -15,6 +15,15 @@
       }), { rootMargin: '-45% 0px -50% 0px' });
       document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
     }
+    // On the home page, show the header buttons only when the intro buttons are out of view
+    const hbtns = bar.querySelector('.hbtns.away');
+    const intro = document.querySelector('.intro .links');
+    if (hbtns && intro) {
+      if ('IntersectionObserver' in window) {
+        const top = Math.round(bar.getBoundingClientRect().height); // the sticky bar covers this much
+        new IntersectionObserver(([e]) => hbtns.classList.toggle('away', e.isIntersecting), { rootMargin: `-${top}px 0px 0px 0px` }).observe(intro);
+      } else hbtns.classList.remove('away');
+    }
   }
 
   /* ---------- Light and dark mode ---------- */

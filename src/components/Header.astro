@@ -15,7 +15,9 @@ const showBlog = (await getPosts()).length > 0; // the Blog link appears with th
       {sections.map((s) => <a href={`${base}#${s.id}`} class:list={[current === s.id && 'on']}>{s.label}</a>)}
       {showBlog && <a href="/blog" class:list={[current === 'blog' && 'on']}>Blog</a>}
     </nav>
-    <div class="hbtns">
+    <!-- On the home page the buttons start hidden: the same buttons are in the intro.
+         site.js shows them once the intro buttons scroll out of view. -->
+    <div class:list={['hbtns', home && 'away']}>
       {contacts.map((c) => <Cta href={c.href} label={c.label} size="sm" />)}
     </div>
   </div>

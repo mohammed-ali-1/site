@@ -11,7 +11,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 .cta.cta-sm { height: 2rem; padding: 0 .9rem; font-size: .8125rem; }
 .hero { padding-top: clamp(2rem, 8vh, 5rem); }
 
-.hbtns { display: flex; gap: .4rem; }
+.hbtns { display: flex; gap: .4rem; transition: opacity .3s, transform .3s cubic-bezier(.2, 1, .25, 1), visibility .3s; }
+/* Hidden but still taking its place, so the menu does not move */
+.hbtns.away { opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none; }
 .cta.cta-sm { height: 2rem; padding: 0 .75rem; gap: .4rem; font-size: .8125rem; }
 @media (max-width: 1100px) { .topnav { gap: 1rem; } }
 @media (max-width: 900px) { .topnav { display: none; } .hbtns { margin-left: auto; } }
