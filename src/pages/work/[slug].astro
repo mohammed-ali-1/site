@@ -1,6 +1,7 @@
 ---
 // One page per work position, from src/content/work/*.md
 import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
 import LatencyChart from '../../components/LatencyChart.astro';
 import { render } from 'astro:content';
 import { getWork } from '../../data/content';
@@ -23,7 +24,7 @@ const d = job.data;
     <p class="when-top">{d.when}</p>
     <h1 class="role">{d.role}, {d.company}</h1>
     <p class="where">{d.where}</p>
-    {d.url && <p class="site"><a href={d.url}>{d.urlLabel ?? d.url}</a></p>}
+    {d.url && <p class="site"><a class="ext" href={d.url}>{d.urlLabel ?? d.url}<Arrow /></a></p>}
     {d.chart === 'latency' && <LatencyChart />}
     <div class="points"><Content /></div>
     <p class="stack"><span>Stack</span> {d.stack}</p>
