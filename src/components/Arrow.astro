@@ -1,5 +1,13 @@
 ---
-// The arrow that slides out and back in when a button is hovered (two copies, see buttons.css)
-const d = 'M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z';
+// The arrow that slides out and back in when its link is hovered (two copies, see buttons.css).
+// "out" (↗) is for links to other sites, "right" (→) for links to pages on this site.
+interface Props { dir?: 'out' | 'right' }
+const { dir = 'out' } = Astro.props;
+const shapes = {
+  out: { box: '0 0 9 12', w: 9, d: 'M7.687 4.742.929 11.5 0 10.571l6.758-6.758H.464V2.5h7.88c.362 0 .656.294.656.657v7.879H7.687V4.742Z' },
+  right: { box: '0 0 12 13', w: 12, d: 'M7.6 2.1 6.7 3l2.85 2.85H0v1.3h9.55L6.7 10l.9.9L12 6.5 7.6 2.1Z' },
+};
+const s = shapes[dir];
+const svg = `<svg viewBox="${s.box}" width="${s.w}" height="12"><path fill="currentColor" d="${s.d}"/></svg>`;
 ---
-<span class="arw" aria-hidden="true"><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d={d} clip-rule="evenodd"/></svg><svg viewBox="0 0 9 12" width="9" height="12"><path fill="currentColor" fill-rule="evenodd" d={d} clip-rule="evenodd"/></svg></span>
+<span class:list={['arw', dir === 'right' && 'arw-r']} aria-hidden="true" set:html={svg + svg} />

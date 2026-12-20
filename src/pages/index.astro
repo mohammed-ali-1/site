@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Tail from '../components/ArrowTail.astro';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/mo.jpg';
 import Section from '../components/Section.astro';
@@ -38,7 +39,7 @@ const work = await getWork();
         {work.map((j) => (
           <li><a class="pos" href={`/work/${j.id}`}>
             <span class="when">{j.data.when}</span>
-            <span class="what"><span class="title">{j.data.role}, {j.data.company}</span><span class="where">{j.data.where}</span></span>
+            <span class="what"><span class="title"><Tail text={`${j.data.role}, ${j.data.company}`} /></span><span class="where">{j.data.where}</span></span>
           </a></li>
         ))}
       </ul>

@@ -25,3 +25,4 @@ a:hover { text-decoration-thickness: 2px; }
 
 .hero, main, footer { max-width: calc(var(--gutter) + var(--measure)); margin-left: auto; margin-right: auto; }
 
+.nowrap { white-space: nowrap; }
