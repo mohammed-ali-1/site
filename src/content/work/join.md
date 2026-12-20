@@ -1,5 +1,5 @@
 ---
-role: Back End Engineer
+role: Backend Engineer
 company: JOIN
 where: Recruiting software, Berlin
 when: Dec 2024 – now
