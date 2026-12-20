@@ -1,0 +1,7 @@
+---
+// A link to another site, with the ↗ arrow after the text (kept on the same line as the last word)
+import ArrowTail from './ArrowTail.astro';
+interface Props { href: string; text: string; class?: string }
+const { href, text, class: cls } = Astro.props;
+---
+<a class:list={['ext', cls]} href={href}><ArrowTail text={text} dir="out" /></a>

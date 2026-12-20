@@ -6,6 +6,7 @@ import portrait from '../assets/mo.jpg';
 import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
+import ExtLink from '../components/ExtLink.astro';
 import { site, contacts, skills, languages, academics } from '../data/site';
 import { getWork } from '../data/content';
 import { profilePage } from '../data/schema';
@@ -55,9 +56,8 @@ const work = await getWork();
           <li>
             <span class="when">{a.when}</span>
             <span class="what">
-              {a.link ? <a class="title" href={a.link}>{a.title}</a> : <span class="title">{a.title}</span>}
-              {a.html ? <span class="where" set:html={a.html} />
-                : <span class="where">{a.placeUrl ? <a href={a.placeUrl}>{a.place}</a> : a.place}{a.placeSuffix}</span>}
+              {a.link ? <ExtLink class="title" href={a.link} text={a.title} /> : <span class="title">{a.title}</span>}
+              <span class="where">{a.placePrefix}{a.placeUrl ? <ExtLink href={a.placeUrl} text={a.place} /> : a.place}{a.placeSuffix}</span>
               {a.note && <span class="note">{a.note}</span>}
             </span>
           </li>

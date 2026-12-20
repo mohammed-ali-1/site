@@ -5,7 +5,6 @@ import type { CollectionEntry } from 'astro:content';
 import { site, contacts, skills, languages, academics } from './site';
 import { getWork, getPosts, formatDate } from './content';
 
-const strip = (html: string) => html.replace(/<[^>]+>/g, '');
 const nbsp = (s: string) => s.replace(/\u00a0/g, ' ');
 const md = (lines: string[]) => lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 const url = (path: string) => `${site.url}${path}`;
@@ -15,7 +14,7 @@ export function markdownResponse(body: string) {
 }
 
 function academicLine(a: (typeof academics)[number]) {
-  const where = a.html ? strip(a.html) : `${a.placeUrl ? `[${a.place}](${a.placeUrl})` : a.place}${a.placeSuffix ?? ''}`;
+  const where = `${a.placePrefix ?? ''}${a.placeUrl ? `[${a.place}](${a.placeUrl})` : a.place}${a.placeSuffix ?? ''}`;
   const title = a.link ? `[${a.title}](${a.link})` : a.title;
   return `- ${a.when}: ${title}. ${where}${a.note ? ` (${a.note.toLowerCase()})` : ''}`;
 }

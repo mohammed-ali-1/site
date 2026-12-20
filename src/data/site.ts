@@ -54,7 +54,7 @@ export type Academic = {
   placeUrl?: string;
   placeSuffix?: string;
   note?: string;
-  html?: string; // optional custom second line (already escaped)
+  placePrefix?: string; // text before the place, e.g. "Co-author, presented at "
 };
 
 export const academics: Academic[] = [
@@ -62,8 +62,10 @@ export const academics: Academic[] = [
     when: 'Apr 2024',
     title: 'SBFT Tool Competition 2024: Python Test Case Generation Track',
     link: 'https://arxiv.org/abs/2401.15189',
-    place: '',
-    html: 'Co-author, presented at <a href="https://sbft24.github.io/">SBFT 2024</a> in Lisbon',
+    placePrefix: 'Co-author, presented at ',
+    place: 'SBFT 2024',
+    placeUrl: 'https://sbft24.github.io/',
+    placeSuffix: ' in Lisbon',
   },
   {
     when: 'Sep 2022 – 2024',

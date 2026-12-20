@@ -36,6 +36,8 @@ Each push to `main` deploys the site automatically (Cloudflare Workers Builds).
 3. Write the post in Markdown below the frontmatter. Use `.mdx` to put components in it.
 4. Push to `main`.
 
+Links to other sites get the ↗ arrow by themselves (`src/lib/external-links.mjs`).
+
 Drafts show only in `npm run dev`. The "Blog" link in the header shows once one post is published.
 The post also goes into `/rss.xml` and `/llms.txt`.
 

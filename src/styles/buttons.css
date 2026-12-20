@@ -15,6 +15,7 @@ a:hover .arw-r svg:nth-child(2), a:focus-visible .arw-r svg:nth-child(2) { trans
 /* Right arrow after a list title (work rows, blog rows), scaled with the title */
 .title .arw-r { display: inline-block; vertical-align: -.02em; margin-left: .45em; width: .6em; height: .6em; }
 .title .arw-r svg { width: 100%; height: 100%; bottom: 0; }
-.ext { display: inline-flex; align-items: center; gap: .4rem; }
+.ext .arw { display: inline-block; vertical-align: -.04em; margin-left: .3em; width: .56em; height: .75em; }
+.ext .arw svg { width: 100%; height: 100%; bottom: 0; }
 @media (max-width: 480px) { .intro .lede { text-align: left; } .links { gap: .5rem; } .cta { padding: 0 .9rem; gap: .4rem; } }
 

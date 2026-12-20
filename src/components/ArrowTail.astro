@@ -2,10 +2,10 @@
 // A title followed by the → arrow. The last word and the arrow never break apart,
 // so the arrow never sits alone on a new line.
 import Arrow from './Arrow.astro';
-interface Props { text: string }
-const { text } = Astro.props;
+interface Props { text: string; dir?: 'out' | 'right' }
+const { text, dir = 'right' } = Astro.props;
 const i = text.lastIndexOf(' ');
 const head = i < 0 ? '' : text.slice(0, i + 1);
 const last = text.slice(i + 1);
 ---
-{head}<span class="nowrap">{last}<Arrow dir="right" /></span>
+{head}<span class="nowrap">{last}<Arrow dir={dir} /></span>

@@ -20,7 +20,7 @@ export async function GET() {
   L.push('', '## Skills', '', ...skills.map(([k, v]) => `- ${k}: ${v}`), '');
   L.push('## Academics', '');
   for (const a of academics) {
-    const where = a.html ? strip(a.html) : `${a.place}${a.placeSuffix ?? ''}`;
+    const where = `${a.placePrefix ?? ''}${a.place}${a.placeSuffix ?? ''}`;
     L.push(`- ${a.link ? `[${a.title}](${a.link})` : a.title}: ${where} (${a.when}${a.note ? `, ${a.note.toLowerCase()}` : ''})`);
   }
   if (posts.length) {
