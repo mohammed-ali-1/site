@@ -8,6 +8,7 @@ import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
 import ExtLink from '../components/ExtLink.astro';
+import When from '../components/When.astro';
 import { site, contacts, skills, languages, academics } from '../data/site';
 import { getWork } from '../data/content';
 import { profilePage } from '../data/schema';
@@ -41,7 +42,7 @@ const work = await getWork();
       <ul class="positions">
         {work.map((j) => (
           <li><a class="pos" href={`/work/${j.id}`}>
-            <span class="when">{j.data.when}</span>
+            <When when={j.data.when} />
             <span class="what"><span class="title"><Tail text={`${j.data.role}, ${j.data.company}`} /></span><span class="where">{j.data.where}</span></span>
           </a></li>
         ))}
@@ -56,7 +57,7 @@ const work = await getWork();
       <ul class="degrees">
         {academics.map((a) => (
           <li>
-            <span class="when">{a.when}</span>
+            <When when={a.when} focusable />
             <span class="what">
               {a.link ? <ExtLink class="title" href={a.link} text={a.title} /> : <span class="title">{a.title}</span>}
               <span class="where">{a.placePrefix}{a.placeUrl ? <ExtLink href={a.placeUrl} text={a.place} /> : a.place}{a.placeSuffix}</span>

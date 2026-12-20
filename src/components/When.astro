@@ -1,0 +1,10 @@
+---
+// A date range that shows the time spent on hover (or focus, or tap on phones).
+import { duration } from '../data/duration';
+interface Props { when: string; class?: string; focusable?: boolean }
+const { when, class: cls = 'when', focusable = false } = Astro.props;
+const dur = duration(when);
+---
+{dur
+  ? <span class:list={[cls, 'has-dur']} data-when={when} data-dur={dur} tabindex={focusable ? 0 : undefined}>{when}<span class="sr-only"> ({dur})</span></span>
+  : <span class={cls}>{when}</span>}

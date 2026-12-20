@@ -1,4 +1,12 @@
 // Sticky header, theme switch, keyboard style switch and the musical keyboard in the footer. No libraries.
+import { duration } from '../data/duration';
+
+// Keep "… – now" durations current (the pages were built at an earlier date)
+document.querySelectorAll('.has-dur[data-when]').forEach((el) => {
+  const d = duration(el.dataset.when);
+  if (d) { el.dataset.dur = d; const sr = el.querySelector('.sr-only'); if (sr) sr.textContent = ` (${d})`; }
+});
+
 (() => {
   const root = document.documentElement;
 
