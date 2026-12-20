@@ -38,9 +38,10 @@ export const skills: [string, string][] = [
   ['APIs and frontend', 'REST, GraphQL, gRPC, React'],
 ];
 
+// Shown in alphabetical order
 export const languages: [string, string][] = [
-  ['English', 'C2'],
   ['Arabic', 'Native'],
+  ['English', 'C2'],
   ['German', 'B1'],
 ];
 
