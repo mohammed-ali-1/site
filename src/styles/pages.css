@@ -113,6 +113,6 @@ h1.role { font-size: clamp(2.4rem, 6.5vw, 4.25rem); font-weight: 800; line-heigh
   font-size: .8125rem; font-weight: 500; white-space: nowrap; pointer-events: none;
   opacity: 0; transform: translateY(3px); transition: opacity .15s, transform .15s;
 }
-.has-dur:hover::after, .has-dur:focus-visible::after, .pos:hover .has-dur::after, .pos:focus-visible .has-dur::after { opacity: 1; transform: none; }
+.has-dur:hover::after, .has-dur:focus-visible::after { opacity: 1; transform: none; }
 .has-dur:focus { outline: none; }
 .has-dur:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 2px; }
