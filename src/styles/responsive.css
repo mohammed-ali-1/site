@@ -1,6 +1,6 @@
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr 4.75rem; grid-template-areas: "title photo" "intro intro"; column-gap: 1.25rem; align-items: end; }
-  .portrait { width: 4.75rem; height: auto; min-height: 0; aspect-ratio: 1; object-position: 50% 8%; border-radius: 50%; margin-bottom: 1.75rem; }
+  .portrait { width: 4.75rem; align-self: start; margin-bottom: 1.75rem; }
   .hero h1 { margin-bottom: 1.75rem; font-size: clamp(2.1rem, 9.5vw, 3.5rem); }
   :root { --gutter: 0; }
   .job, .pos, .degrees li, .tools dl > div { grid-template-columns: 1fr; }
